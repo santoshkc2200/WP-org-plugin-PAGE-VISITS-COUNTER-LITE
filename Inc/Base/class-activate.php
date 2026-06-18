@@ -59,10 +59,13 @@ class Activate {
 	 * @since 1.0.0
 	 */
 	public static function add_option_delete_plugin_data() {
-		$option = get_option( STRCPV_OPT_NAME['delete_plugin_data'] );
-		if ( $option === false ) {
-			// Create option with the given name and set its value to "YES".
-			add_option( STRCPV_OPT_NAME['delete_plugin_data'], 'YES' );
+		global $strcpv_opt_name;
+		if ( is_array( $strcpv_opt_name ) && isset( $strcpv_opt_name['delete_plugin_data'] ) ) {
+			$option = get_option( $strcpv_opt_name['delete_plugin_data'] );
+			if ( $option === false ) {
+				// Create option with the given name and set its value to "YES".
+				add_option( $strcpv_opt_name['delete_plugin_data'], 'YES' );
+			}
 		}
 	}
 }

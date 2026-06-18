@@ -398,15 +398,16 @@ class Dashboard_Widget extends Base_Controller {
 	 * @since 1.0.0
 	 */
 	public function get_pages_data() {
+		global $strcpv_opt_name;
 		// Check if option has data.
-		$visits_by_page_data_ser = get_option( STRCPV_OPT_NAME['visits_by_page'] );
+		$visits_by_page_data_ser = get_option( $strcpv_opt_name['visits_by_page'] );
 		if ( $visits_by_page_data_ser == false ) {
 			// There is no data -> return default values.
-			$data_arr = [
+			$data_arr = array(
 				'html_visits'  => '',
 				'total_visits' => 0,
 				'displ_expl'   => true,
-			];
+			);
 			return $data_arr; // Abort further exec.
 		}
 		// Option has data.
@@ -522,8 +523,9 @@ class Dashboard_Widget extends Base_Controller {
 	 * @since 1.0.0
 	 */
 	public static function get_hidden_report_class( $page_name ) {
+		global $strcpv_opt_name;
 		// GET HIDDEN PAGE REPORTS.
-		$hidden_page_reports_ser = get_option( STRCPV_OPT_NAME['hidden_page_reports'] );
+		$hidden_page_reports_ser = get_option( $strcpv_opt_name['hidden_page_reports'] );
 		// CHECK IF REPORTS HAS DATA.
 		if ( $hidden_page_reports_ser === false ) {
 			return ''; // Page name is not in hidden list.
@@ -649,7 +651,8 @@ class Dashboard_Widget extends Base_Controller {
 	 * @since 1.0.0
 	 */
 	public function display_total_visits() {
-		$option_name = STRCPV_OPT_NAME['total_visits'];
+		global $strcpv_opt_name;
+		$option_name = $strcpv_opt_name['total_visits'];
 		$total_visits = ( get_option( $option_name ) === false ) ? 0 : get_option( $option_name ); // Set default value to 0 if there are no data.
 		?>
 			<div class='StrCPVisits_db_total_visits_box'>

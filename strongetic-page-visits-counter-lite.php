@@ -15,6 +15,9 @@
  * License URI:       http://www.gnu.org/licenses/gpl-2.0.txt
  * Text Domain:       page-visits-counter-lite
  * Domain Path:       /lang
+ * Requires at least: 4.9.26
+ * Tested up to: 6.9.4
+ * Requires PHP: 5.3.3
  * WC requires at least: 4.9.2
  * WC tested up to: 10.6.2
  */
@@ -72,11 +75,12 @@ add_action( 'plugins_loaded', 'strcpv_plugin_load_text_domain' );
  * GLOBAL CONSTANTS
  *
  * INFO:  Only uninstall.php doesn't have access to these constants.
- * PHP 5.6+
+ * PHP 5.3+
  *
  * @since 1.0.0
  */
-const STRCPV_OPT_NAME = [
+global $strcpv_opt_name;
+$strcpv_opt_name = array(
 	// Dashboard widget.
 	'total_visits'        => 'strcpv_total_visits',
 	'visits_by_page'      => 'strcpv_visits_by_page',
@@ -85,7 +89,11 @@ const STRCPV_OPT_NAME = [
 	// Settings page.
 	'count_refresh'       => 'strcpv_count_refresh',
 	'delete_plugin_data'  => 'strcpv_delete_plugin_data',
-];
+);
+
+if ( ! defined( 'STRCPV_OPT_NAME' ) ) {
+	define( 'STRCPV_OPT_NAME', $strcpv_opt_name );
+}
 
 
 

@@ -50,9 +50,10 @@ class Options {
 	 * @since 1.0.0
 	 */
 	public function get_visits_by_page_data() {
-		$data_ser = get_option( STRCPV_OPT_NAME['visits_by_page'] );
+		global $strcpv_opt_name;
+		$data_ser = get_option( $strcpv_opt_name['visits_by_page'] );
 		if ( $data_ser === false ) {
-			return [];
+			return array();
 		} else {
 			return maybe_unserialize( $data_ser );
 		}
@@ -71,10 +72,11 @@ class Options {
 	 * @since 1.0.0
 	 */
 	public function set_visits_by_page_data( $data_arr ) {
+		global $strcpv_opt_name;
 		// Serialize data.
 		$data_ser = maybe_serialize( $data_arr );
 		// Update option.
-		$response = $this->update_option_value( STRCPV_OPT_NAME['visits_by_page'], $data_ser );
+		$response = $this->update_option_value( $strcpv_opt_name['visits_by_page'], $data_ser );
 		return $response; // TRUE || FALSE.
 	}
 
@@ -268,7 +270,8 @@ class Options {
 	 */
 	public function count_total_visits() {
 
-		$option_name = STRCPV_OPT_NAME['total_visits'];
+		global $strcpv_opt_name;
+		$option_name = $strcpv_opt_name['total_visits'];
 
 		// Get the current total visits count.
 		$all_page_visits  = get_option( $option_name );
@@ -285,10 +288,10 @@ class Options {
 			$response = update_option( $option_name, $new_visit );
 		}
 		// Respond.
-		return [
+		return array(
 			'update' => $response,  // TRUE || FALSE.
 			'nr'     => $new_visit, // Number of visits.
-		];
+		);
 	}
 
 
@@ -360,8 +363,9 @@ class Options {
 	 */
 	public function count_visits_per_page( $ip, $page_name ) {
 
-		$option_name             = STRCPV_OPT_NAME['visits_by_page'];
-		$visits_by_page_data_arr = [];
+		global $strcpv_opt_name;
+		$option_name             = $strcpv_opt_name['visits_by_page'];
+		$visits_by_page_data_arr = array();
 
 		// Get counting (option) data.
 		$visits_by_page_data_ser = get_option( $option_name );
@@ -374,10 +378,10 @@ class Options {
 			// Create the option with the given name and set the value to page-name = 1.
 			$response = add_option( $option_name, $visits_by_page_data_arr );
 			// Respond.
-			return [
+			return array(
 				'update' => $response, // TRUE || FALSE.
 				'nr'     => 1,         // Number of visits for this page.
-			];
+			);
 
 		} else {
 			/**
@@ -400,10 +404,10 @@ class Options {
 		$visits_by_page_data_ser = maybe_serialize( $visits_by_page_data_arr );
 		$response                = update_option( $option_name, $visits_by_page_data_ser );
 		// Respond.
-		return [
+		return array(
 			'update' => $response,         // TRUE || FALSE.
 			'nr'     => $new_nr_of_visits, // Number of visits for this page.
-		];
+		);
 	}
 
 
@@ -423,11 +427,12 @@ class Options {
 	 * @since 1.0.0
 	 */
 	public function get_hidden_page_reports_data() {
-		$data_ser = get_option( STRCPV_OPT_NAME['hidden_page_reports'] );
+		global $strcpv_opt_name;
+		$data_ser = get_option( $strcpv_opt_name['hidden_page_reports'] );
 		if ( $data_ser !== false ) {
 			return maybe_unserialize( $data_ser );
 		} else {
-			return [];
+			return array();
 		}
 	}
 
@@ -444,10 +449,11 @@ class Options {
 	 * @since 1.0.0
 	 */
 	public function set_hidden_page_reports_data( $data_arr ) {
+		global $strcpv_opt_name;
 		// Serialize data.
 		$data_ser = maybe_serialize( $data_arr );
 		// Update the option
-		$response = $this->update_option_value( STRCPV_OPT_NAME['hidden_page_reports'], $data_ser );
+		$response = $this->update_option_value( $strcpv_opt_name['hidden_page_reports'], $data_ser );
 		return $response; // TRUE || FALSE.
 	}
 

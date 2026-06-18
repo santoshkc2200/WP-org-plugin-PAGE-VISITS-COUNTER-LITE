@@ -2,10 +2,10 @@
 Contributors: strongetic
 Donate link: https://www.fiverr.com/denis555/gladly-accept-5usd-tip-for-my-good-work/
 Tags: page views, visit stats, page visit counter, wordpress counter, developer tools counter
-Requires at least: 5.0
+Requires at least: 4.9.26
 Tested up to: 6.9.4
 Stable tag: 1.2.3.
-Requires PHP: 5.6.40
+Requires PHP: 5.3.3
 WC requires at least: 4.9.2
 WC tested up to: 10.6.2
 License: GPLv2 or later
@@ -140,8 +140,8 @@ Instructions on how to add counter/s to your website are in the plugin settings 
 
 <h3> REQUIREMENTS </h3>
 
-* WordPress 5.0 +
-* PHP 5.6.40 +
+* WordPress 4.9.26 +
+* PHP 5.3.3 +
 * WooCommerce 4.9.2 +
 
 

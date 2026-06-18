@@ -14,6 +14,8 @@
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
+// Global variable for plugin options.
+global $strcpv_opt_name;
 ?>
 
 
@@ -29,7 +31,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 			<li class="StrCPVisits-chk-plugin-data">
 				<!-- CHECKBOX - DELETE PLUGIN DATA? -->
 				<?php
-				$delete_plugin_data = get_option( STRCPV_OPT_NAME['delete_plugin_data'] );
+				$delete_plugin_data = get_option( $strcpv_opt_name['delete_plugin_data'] );
 				if ( $delete_plugin_data === 'NO') {
 
 					echo "<input type='checkbox' id='StrCPVisits-chk-plugin-data' name='StrCPVisits-chk-plugin-data' checked>";
@@ -46,7 +48,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 			<li class="StrCPVisits-count-page-refresh">
 				<!-- CHECKBOX - DELETE PLUGIN DATA? -->
 				<?php
-				$count_page_refresh = get_option( STRCPV_OPT_NAME['count_refresh'] );
+				$count_page_refresh = get_option( $strcpv_opt_name['count_refresh'] );
 				if ( $count_page_refresh === 'NO' || $count_page_refresh === false ) {
 
 					echo "<input type='checkbox' id='StrCPVisits-count-page-refresh' name='StrCPVisits-count-page-refresh'>";

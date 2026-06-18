@@ -31,7 +31,7 @@ class Settings_Api extends Counter_Base {
 	 */
 	public function register() {
 		// Register submenu page under Settings.
-		add_action( 'admin_menu', [ $this, 'strongetic_register_settings_option' ] );
+		add_action( 'admin_menu', array( $this, 'strongetic_register_settings_option' ) );
 	}
 
 
@@ -45,7 +45,7 @@ class Settings_Api extends Counter_Base {
 	 * @since 1.0.0
 	 */
 	public function strongetic_register_settings_option() {
-		add_submenu_page( 'options-general.php', 'strongetic-page-visits-counter-lite', 'Page Visits Counter Lite', 'manage_options', 'strongetic-page-visits-counter-lite', [ $this, 'generate_subpage_visits_counter_light' ] );
+		add_submenu_page( 'options-general.php', 'strongetic-page-visits-counter-lite', 'Page Visits Counter Lite', 'manage_options', 'strongetic-page-visits-counter-lite', array( $this, 'generate_subpage_visits_counter_light' ) );
 	}
 
 

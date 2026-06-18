@@ -17,6 +17,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 use StrCPVisits_Inc\DB\Options;
+// Global variable for plugin options.
+global $strcpv_opt_name;
 
 class Save_Settings extends Options {
 
@@ -31,7 +33,7 @@ class Save_Settings extends Options {
 	 */
 	public function register() {
 		// Logged in users.
-		add_action( 'wp_ajax_StrCPVisits_save_settings', [ $this, 'StrCPVisits_save_settings' ] );
+		add_action( 'wp_ajax_StrCPVisits_save_settings', array( $this, 'StrCPVisits_save_settings' ) );
 	}
 
 
@@ -84,7 +86,7 @@ class Save_Settings extends Options {
 
 
 		// Prepare an array to hold response data.
-		$response_data = [];
+		$response_data = array();
 
 
 
@@ -94,18 +96,18 @@ class Save_Settings extends Options {
 		 *
 		 * INFO: Plugin settings include an option to delete all plugin data from the database upon uninstallation.
 		 */
-		$response = $this->update_option_value( STRCPV_OPT_NAME['delete_plugin_data'], $value );
+		$response = $this->update_option_value( $strcpv_opt_name['delete_plugin_data'], $value );
 
 		if ( $response === true ) {
-			$response_data['delete_plugin_data'] = [
+			$response_data['delete_plugin_data'] = array(
 																								'success' => true,
 																								'msg' => esc_html__( 'Changes saved successfully!', 'page-visits-counter-lite' ),
-																							];
+																							);
 		} else {
-			$response_data['delete_plugin_data'] = [
+			$response_data['delete_plugin_data'] = array(
 																								'success' => false,
 																								'msg' => esc_html__( 'No changes to save...', 'page-visits-counter-lite' ),
-																							];
+																							);
 		}
 
 

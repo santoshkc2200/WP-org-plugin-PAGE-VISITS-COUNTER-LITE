@@ -17,6 +17,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 use StrCPVisits_Inc\DB\Options;
+// Global variable for plugin options.
+global $strcpv_opt_name;
 
 class Total_Visits extends Options {
 
@@ -30,8 +32,8 @@ class Total_Visits extends Options {
 	 * @since 1.0.0
 	 */
 	public function register() {
-		add_action( 'wp_ajax_nopriv_StrCPVisits_update_total_visits', [ $this, 'StrCPVisits_update_total_visits' ] ); // Not logged in users.
-		add_action( 'wp_ajax_StrCPVisits_update_total_visits', [ $this, 'StrCPVisits_update_total_visits' ] ); // Logged in users.
+		add_action( 'wp_ajax_nopriv_StrCPVisits_update_total_visits', array( $this, 'StrCPVisits_update_total_visits' ) ); // Not logged in users.
+		add_action( 'wp_ajax_StrCPVisits_update_total_visits', array( $this, 'StrCPVisits_update_total_visits' ) ); // Logged in users.
 	}
 
 
@@ -58,7 +60,7 @@ class Total_Visits extends Options {
 
 
 		// Prepare an array for the final response.
-		$final_response = [];
+		$final_response = array();
 
 
 
@@ -119,7 +121,7 @@ class Total_Visits extends Options {
 				}
 				// Get total visits response.
 				$final_response['total_visits']['update'] = false;
-				$final_response['total_visits']['nr']     = esc_html( get_option( STRCPV_OPT_NAME['total_visits'] ) );
+				$final_response['total_visits']['nr']     = esc_html( get_option( $strcpv_opt_name['total_visits'] ) );
 				// Get total page visits response.
 				$final_response['page_visits']       = false;
 				$final_response['page_visits']['nr'] = esc_html( $this->get_visits_nr_by_page_name( $page_name ) );

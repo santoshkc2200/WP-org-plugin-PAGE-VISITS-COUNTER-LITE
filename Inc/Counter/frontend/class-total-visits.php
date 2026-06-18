@@ -30,7 +30,7 @@ class Total_Visits extends Counter_Base {
 	 * @since 1.0.0
 	 */
 	public function register() {
-		add_action( 'wp_head', [ $this, 'set_page_data' ] );
+		add_action( 'wp_head', array( $this, 'set_page_data' ) );
 	}
 
 
@@ -69,8 +69,8 @@ class Total_Visits extends Counter_Base {
 		?>
 		<script type="text/javascript">
 			var StrCPVisits_page_data = {
-				'abort' : '<?php echo $abort; ?>',
-				'title' : '<?php echo $page_name; ?>',
+				'abort' : '<?php echo esc_js( $abort ); ?>',
+				'title' : '<?php echo esc_js( $page_name ); ?>',
 			};
 		</script>
 		<?php

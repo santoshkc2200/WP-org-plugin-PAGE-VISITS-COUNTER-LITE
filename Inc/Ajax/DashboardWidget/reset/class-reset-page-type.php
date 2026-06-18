@@ -32,7 +32,7 @@ class Reset_Page_Type extends Options {
 	 */
 	public function register() {
 		// Logged in users.
-		add_action( 'wp_ajax_StrCPVisits_db_reset_page_type', [ $this, 'StrCPVisits_db_reset_page_type' ] );
+		add_action( 'wp_ajax_StrCPVisits_db_reset_page_type', array( $this, 'StrCPVisits_db_reset_page_type' ) );
 	}
 
 
@@ -74,7 +74,7 @@ class Reset_Page_Type extends Options {
 		}
 
 		// CREATE NEW ARRAY and SANITIZE EACH VALUE.
-		$page_names_arr = [];
+		$page_names_arr = array();
 		foreach ( $_POST['data'] as $page_name ) {
 			/**
 			 * PAGE NAME

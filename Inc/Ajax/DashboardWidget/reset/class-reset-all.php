@@ -32,7 +32,7 @@ class Reset_All extends Options {
 	 */
 	public function register() {
 		// Logged in users.
-		add_action( 'wp_ajax_StrCPVisits_db_reset_all', [ $this, 'StrCPVisits_db_reset_all' ] );
+		add_action( 'wp_ajax_StrCPVisits_db_reset_all', array( $this, 'StrCPVisits_db_reset_all' ) );
 	}
 
 

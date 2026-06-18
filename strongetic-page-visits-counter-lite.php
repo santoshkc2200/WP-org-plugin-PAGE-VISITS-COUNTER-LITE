@@ -42,7 +42,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  *       (Remote logging is in wp-admin/woocommerce/settings/advanced/woocommerce.com -> Enable tracking option)
  */
 add_action('before_woocommerce_init', function() {
-	if ( class_exists(\Automattic\WooCommerce\Utilities\FeaturesUtil::class) ) {
+	if ( class_exists( '\\Automattic\\WooCommerce\\Utilities\\FeaturesUtil' ) ) {
 		\Automattic\WooCommerce\Utilities\FeaturesUtil::declare_compatibility('custom_order_tables', __FILE__, true);
 	}
 });
@@ -91,9 +91,7 @@ $strcpv_opt_name = array(
 	'delete_plugin_data'  => 'strcpv_delete_plugin_data',
 );
 
-if ( ! defined( 'STRCPV_OPT_NAME' ) ) {
-	define( 'STRCPV_OPT_NAME', $strcpv_opt_name );
-}
+// STRCPV_OPT_NAME is available as global variable $strcpv_opt_name.
 
 
 

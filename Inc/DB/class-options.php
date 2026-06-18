@@ -131,7 +131,7 @@ class Options {
 		unset( $data_arr[ $page_name ] );
 
 		// Remove pages from the hidden reports list.
-		$this->remove_from_hidden_reports( [ $page_name ] );
+		$this->remove_from_hidden_reports( array( $page_name ) );
 
 		// Set the data.
 		return $this->set_visits_by_page_data( $data_arr ); // TRUE || FALSE.
@@ -316,14 +316,14 @@ class Options {
 		if ( $page_refreshed_data_arr === false ) {
 
 			// There is no transient - set the transient with hashed IP address and page name.
-			$page_refreshed_data_arr = [ $ip_address => $current_page_name ];
+			$page_refreshed_data_arr = array( $ip_address => $current_page_name );
 
 		} else {
 
 			// There is a transient - check if the hashed IP address is already saved in the transient.
 			if ( ! array_key_exists( $ip_address, $page_refreshed_data_arr ) ) {
 				// Hashed IP address - doesn't exist in the transient.
-				$page_refreshed_data_arr = [ $ip_address => $current_page_name ];
+				$page_refreshed_data_arr = array( $ip_address => $current_page_name );
 
 			} else {
 

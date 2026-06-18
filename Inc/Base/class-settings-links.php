@@ -28,7 +28,7 @@ class Settings_Links extends Base_Controller {
 	 * @since 1.0.0
 	 */
 	public function register() {
-		add_filter( "plugin_action_links_$this->plugin", [ $this, 'settings_link' ] ); // No name conflict - use Base_Controller class instance.
+		add_filter( "plugin_action_links_$this->plugin", array( $this, 'settings_link' ) ); // No name conflict - use Base_Controller class instance.
 	}
 
 

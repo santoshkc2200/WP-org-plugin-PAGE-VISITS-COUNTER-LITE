@@ -32,7 +32,7 @@ class Delete_Page extends Options {
 	 */
 	public function register() {
 		// Logged in users.
-		add_action( 'wp_ajax_StrCPVisits_delete_page', [ $this, 'StrCPVisits_delete_page' ] );
+		add_action( 'wp_ajax_StrCPVisits_delete_page', array( $this, 'StrCPVisits_delete_page' ) );
 	}
 
 

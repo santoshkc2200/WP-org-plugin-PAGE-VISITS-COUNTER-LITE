@@ -34,23 +34,22 @@ final class Init {
 	 * @since 1.0.0
 	 */
 	public static function get_services() {
-		return [
-			Base\Enqueue::class, // Declare a class that you wish to initialize.
-			Base\Settings_Links::class,
-			Counter\frontend\Total_Visits::class,
-			Counter\backend\Dashboard_Widget::class,
-			API\Settings_Api::class,
-			Ajax\Counter\Total_Visits::class,
-			Ajax\SettingsPage\Save_Settings::class,
-			Ajax\Dashboard_Widget\Update_Total_Visits_Nr::class,
-			Ajax\Dashboard_Widget\Update_Page_Data::class,
-			Ajax\Dashboard_Widget\Delete_Pages::class,
-			Ajax\Dashboard_Widget\Delete_Page::class,
-			Ajax\Dashboard_Widget\reset\Reset_All::class,
-			Ajax\Dashboard_Widget\reset\Reset_Page_Type::class,
-			Ajax\Dashboard_Widget\Toggle_Hidden_Reports::class,
-		];
-		// From php 5.4 we can use [].
+		return array(
+			'StrCPVisits_Inc\\Base\\Enqueue', // Declare a class that you wish to initialize.
+			'StrCPVisits_Inc\\Base\\Settings_Links',
+			'StrCPVisits_Inc\\Counter\\frontend\\Total_Visits',
+			'StrCPVisits_Inc\\Counter\\backend\\Dashboard_Widget',
+			'StrCPVisits_Inc\\API\\Settings_Api',
+			'StrCPVisits_Inc\\Ajax\\Counter\\Total_Visits',
+			'StrCPVisits_Inc\\Ajax\\SettingsPage\\Save_Settings',
+			'StrCPVisits_Inc\\Ajax\\Dashboard_Widget\\Update_Total_Visits_Nr',
+			'StrCPVisits_Inc\\Ajax\\Dashboard_Widget\\Update_Page_Data',
+			'StrCPVisits_Inc\\Ajax\\Dashboard_Widget\\Delete_Pages',
+			'StrCPVisits_Inc\\Ajax\\Dashboard_Widget\\Delete_Page',
+			'StrCPVisits_Inc\\Ajax\\Dashboard_Widget\\reset\\Reset_All',
+			'StrCPVisits_Inc\\Ajax\\Dashboard_Widget\\reset\\Reset_Page_Type',
+			'StrCPVisits_Inc\\Ajax\\Dashboard_Widget\\Toggle_Hidden_Reports',
+		);
 	}
 
 

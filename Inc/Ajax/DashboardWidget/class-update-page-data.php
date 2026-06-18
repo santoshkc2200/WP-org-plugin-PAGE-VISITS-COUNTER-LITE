@@ -32,7 +32,7 @@ class Update_Page_Data extends Options {
 	 */
 	public function register() {
 		// Logged in users.
-		add_action( 'wp_ajax_StrCPVisits_update_page_data', [ $this, 'StrCPVisits_update_page_data' ] );
+		add_action( 'wp_ajax_StrCPVisits_update_page_data', array( $this, 'StrCPVisits_update_page_data' ) );
 	}
 
 

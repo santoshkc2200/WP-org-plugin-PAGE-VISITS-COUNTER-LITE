@@ -32,7 +32,7 @@ class Delete_Pages extends Options {
 	 */
 	public function register() {
 		// Logged in users.
-		add_action( 'wp_ajax_StrCPVisits_delete_pages', [ $this, 'StrCPVisits_delete_pages' ] );
+		add_action( 'wp_ajax_StrCPVisits_delete_pages', array( $this, 'StrCPVisits_delete_pages' ) );
 	}
 
 
@@ -72,7 +72,7 @@ class Delete_Pages extends Options {
 		}
 
 		// CREATE NEW ARRAY and SANITIZE EACH VALUE.
-		$page_names_arr = [];
+		$page_names_arr = array();
 		foreach ( $_POST['data'] as $page_name ) {
 			/**
 			 * PAGE NAME

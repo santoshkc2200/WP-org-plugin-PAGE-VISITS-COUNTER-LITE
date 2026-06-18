@@ -21,7 +21,7 @@ class Dashboard_Widget extends Base_Controller {
 
 
 	public function register() {
-		add_action( 'wp_dashboard_setup', [ $this, 'add_dashboard_widgets' ] );
+		add_action( 'wp_dashboard_setup', array( $this, 'add_dashboard_widgets' ) );
 	}
 
 
@@ -31,7 +31,7 @@ class Dashboard_Widget extends Base_Controller {
 		wp_add_dashboard_widget(
 			'strongetic_page_visits_counter_light', // Widget slug.
 			'ALL PAGE VISITS', // Widget title.
-			[ $this, 'display_widget_content' ] // Function name to display the widget.
+			array( $this, 'display_widget_content' ) // Function name to display the widget.
 		);
 	}
 
@@ -462,7 +462,7 @@ class Dashboard_Widget extends Base_Controller {
 			$hidden_report_class = $this->get_hidden_report_class( $key ); // "StrCPVisits-hidden-indicator" || "".
 
 			// Prepare input array data as a string - page-type-name, page-name.
-			$input_value_str = json_encode( [ $page_type, $key ] ); // array as a string.
+			$input_value_str = json_encode( array( $page_type, $key ) ); // array as a string.
 
 			// ROW START.
 			$html_visits .= "<section class='StrCPVisits_db_list_row StrCPVisits_accordion_btn " . $accordion_class_first . " " . $hidden_report_class . "' data-StrCPV-page-type='" . $page_type . "' data-StrCPV-page-name='" . $key . "'>";
@@ -501,11 +501,11 @@ class Dashboard_Widget extends Base_Controller {
 			// ROW END.
 		}
 
-		$data_arr = [
+		$data_arr = array(
 			'html_visits'  => $html_visits,
 			'total_visits' => $total_page_visits,
 			'displ_expl'   => false,
-		];
+		);
 		return $data_arr;
 	}
 
@@ -599,14 +599,14 @@ class Dashboard_Widget extends Base_Controller {
 			$reset_menu_icon_wrapper_class = '';
 			$options_menu_btns_class       = '';
 		}
-		$default_classes = [
+		$default_classes = array(
 			'info_box'                => $info_box_class,
 			'quick_info_btn'          => $quick_info_btn_class,
 			'filter_menu_icon'        => $filter_menu_icon_class,
 			'reset_menu_icon'         => $reset_menu_icon_class,
 			'reset_menu_icon_wrapper' => $reset_menu_icon_wrapper_class,
 			'options_menu_btns'       => $options_menu_btns_class,
-		];
+		);
 		return $default_classes;
 	}
 

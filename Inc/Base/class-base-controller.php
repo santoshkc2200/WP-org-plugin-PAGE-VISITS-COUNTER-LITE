@@ -61,9 +61,11 @@ class Base_Controller {
 	 */
 	public function __construct() {
 		// Plugin.
-		$this->plugin_path = plugin_dir_path( dirname( __FILE__, 2 ) ); // 2 is a number of child folders away from the parent. (Child folders: 1.Inc, 2.Base )
-		$this->plugin_url  = plugin_dir_url( dirname( __FILE__, 2 ) );
-		$this->plugin      = plugin_basename( dirname( __FILE__, 3 ) ) . '/strongetic-page-visits-counter-lite.php';
+		$inc_dir           = dirname( dirname( __FILE__ ) );
+		$plugin_dir        = dirname( $inc_dir );
+		$this->plugin_path = plugin_dir_path( $inc_dir );
+		$this->plugin_url  = plugin_dir_url( $inc_dir );
+		$this->plugin      = plugin_basename( $plugin_dir ) . '/strongetic-page-visits-counter-lite.php';
 	}
 
 
@@ -78,11 +80,11 @@ class Base_Controller {
 	 * @since 1.0.0
 	 */
 	public function get_all_data() {
-		$data = [
+		$data = array(
 			'plugin_path' => $this->plugin_path,
 			'plugin_url'  => $this->plugin_url,
 			'plugin'      => $this->plugin,
-		];
+		);
 		return $data;
 	}
 }

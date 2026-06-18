@@ -23,8 +23,8 @@ class Enqueue extends Base_Controller {
 
 	public function register() {
 		// Hook into WordPress script and style enqueueing actions.
-		add_action( 'wp_enqueue_scripts', [ $this, 'enqueue' ] );
-		add_action( 'admin_enqueue_scripts', [ $this, 'admin_enqueue' ] );
+		add_action( 'wp_enqueue_scripts', array( $this, 'enqueue' ) );
+		add_action( 'admin_enqueue_scripts', array( $this, 'admin_enqueue' ) );
 	}
 
 
@@ -49,7 +49,7 @@ class Enqueue extends Base_Controller {
 		$plugin_js_path = $this->plugin_path . 'assets/frontend/page-visits-counter-lite-ajax.js';
 		if ( file_exists( $plugin_js_path ) ) {
 			$script1_ver = filemtime( $plugin_js_path );
-			wp_enqueue_script( 'StrCPVisits_js_frontend', $this->plugin_url . 'assets/frontend/page-visits-counter-lite-ajax.js', [ 'jquery' ], $script1_ver, true );
+			wp_enqueue_script( 'StrCPVisits_js_frontend', $this->plugin_url . 'assets/frontend/page-visits-counter-lite-ajax.js', array( 'jquery' ), $script1_ver, true );
 		}
 
 
@@ -57,7 +57,7 @@ class Enqueue extends Base_Controller {
 		wp_localize_script(
 			'StrCPVisits_js_frontend',
 			'STR_CPVISITS',
-			[
+			array(
 				'security'                     => wp_create_nonce( 'StrCPVisits_frontend' ),
 				'ajax_url'                     => admin_url( 'admin-ajax.php' ),
 				'text_page_name'               => esc_html__( 'PAGE NAME', 'page-visits-counter-lite' ), // Pass custom words to JS file.
@@ -65,7 +65,7 @@ class Enqueue extends Base_Controller {
 				'text_message'                 => esc_html__( 'MESSAGE', 'page-visits-counter-lite' ),
 				'text_total_page_visits'       => esc_html__( 'TOTAL PAGE VISITS', 'page-visits-counter-lite' ),
 				'text_total_website_visits'    => esc_html__( 'TOTAL WEBSITE VISITS', 'page-visits-counter-lite' ),
-			]
+			)
 		);
 
 	} // ! enqueue.
@@ -113,14 +113,14 @@ class Enqueue extends Base_Controller {
 		$plugin_js_path = $this->plugin_path . 'assets/admin/page-visits-counter-lite.js';
 		if ( file_exists( $plugin_js_path ) ) {
 			$script1_ver = filemtime( $plugin_js_path );
-			wp_register_script( 'StrCPVisits_js', $this->plugin_url . 'assets/admin/page-visits-counter-lite.js', [ 'jquery' ], $script1_ver, false );
+			wp_register_script( 'StrCPVisits_js', $this->plugin_url . 'assets/admin/page-visits-counter-lite.js', array( 'jquery' ), $script1_ver, false );
 		}
 
 		// REGISTER ADMIN AJAX js.
 		$plugin_ajax_path = $this->plugin_path . 'assets/admin/page-visits-counter-lite-ajax.js';
 		if ( file_exists( $plugin_ajax_path ) ) {
 			$script2_ver = filemtime( $plugin_ajax_path );
-			wp_register_script( 'StrCPVisits_ajax', $this->plugin_url . 'assets/admin/page-visits-counter-lite-ajax.js', [ 'jquery' ], $script2_ver, false );
+			wp_register_script( 'StrCPVisits_ajax', $this->plugin_url . 'assets/admin/page-visits-counter-lite-ajax.js', array( 'jquery' ), $script2_ver, false );
 		}
 
 		// ENQUEUE JS ON PLUGINS PAGE.
@@ -133,9 +133,9 @@ class Enqueue extends Base_Controller {
 		wp_localize_script(
 			'StrCPVisits_js',
 			'STR_CPVISITS_JS',
-			[
+			array(
 				'text_plugin_delete_warning' => esc_html__( 'On plugin delete, all plugin data are going to be deleted. If you wish to keep the data, enable that option in the plugin settings.', 'page-visits-counter-lite' ), // Pass custom words to JS file.
-			]
+			)
 		);
 
 
@@ -143,7 +143,7 @@ class Enqueue extends Base_Controller {
 		wp_localize_script(
 			'StrCPVisits_ajax',
 			'STR_CPVISITS',
-			[
+			array(
 				'security'                       => wp_create_nonce( 'StrCPVisits_settings' ),
 				'text_delete_page'               => esc_html__( 'Delete a page-report from VISITS BY PAGE-NAME list?', 'page-visits-counter-lite' ), // Pass custom words to JS file.
 				'text_move_to_visible_list'      => esc_html__( 'Move selected reports to visible list?', 'page-visits-counter-lite' ),
@@ -152,7 +152,7 @@ class Enqueue extends Base_Controller {
 				'text_delete_selected'           => esc_html__( 'Delete selected page-reports from VISITS BY PAGE-NAME list?', 'page-visits-counter-lite' ),
 				'text_switching_to_visible_list' => esc_html__( 'By switching to the Visible list type, all current selections are going to be lost. Do you wish to proceed?', 'page-visits-counter-lite' ),
 				'text_switching_to_hidden_list'  => esc_html__( 'By switching to the Hidden list type, all current selections are going to be lost. Do you wish to proceed?', 'page-visits-counter-lite' ),
-			]
+			)
 		);
 
 

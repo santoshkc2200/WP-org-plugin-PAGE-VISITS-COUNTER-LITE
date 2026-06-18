@@ -18,6 +18,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 use StrCPVisits_Inc\DB\Options;
+// Global variable for plugin options.
+global $strcpv_opt_name;
 
 class Update_Total_Visits_Nr extends Options {
 
@@ -32,7 +34,7 @@ class Update_Total_Visits_Nr extends Options {
 	 */
 	public function register() {
 		// Logged in users.
-		add_action( 'wp_ajax_StrCPVisits_update_total_visits_nr', [ $this, 'StrCPVisits_update_total_visits_nr' ] );
+		add_action( 'wp_ajax_StrCPVisits_update_total_visits_nr', array( $this, 'StrCPVisits_update_total_visits_nr' ) );
 	}
 
 
@@ -85,7 +87,7 @@ class Update_Total_Visits_Nr extends Options {
 
 
 		// UPDATE OPTION VALUE and SEND AJAX RESPONSE.
-		$response = $this->update_option_value( STRCPV_OPT_NAME['total_visits'], $new_number );
+		$response = $this->update_option_value( $strcpv_opt_name['total_visits'], $new_number );
 
 		if ( $response === true ) {
 			wp_send_json_success( esc_html__( 'Changes saved!', 'page-visits-counter-lite' ) );
